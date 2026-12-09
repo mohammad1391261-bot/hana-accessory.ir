@@ -1,0 +1,1812 @@
+/* ==================================================== */
+/*   hanaaccessory2025.ir — استایل اصلی سایت            */
+/*   فایل: style9.css (نسخه بازنویسی و مرتب‌شده)        */
+/* ==================================================== */
+
+
+/* ============================================ */
+/* ۱) متغیرهای سراسری                           */
+/* ============================================ */
+:root {
+    --bg: #f8f8f8;
+    --card-bg: #ffffff;
+    --text: #222222;
+    --text-secondary: #555555;
+    --accent: #000000;
+    --border: #e0e0e0;
+    --footer-bg: #333333;
+    --footer-text: #cccccc;
+    --mustard: #c8a415;
+
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.14);
+
+    --radius: 12px;
+    --radius-sm: 8px;
+
+    --transition: 0.3s ease;
+    --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+
+/* ============================================ */
+/* ۲) ریست و پایه                               */
+/* ============================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    direction: rtl;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+input,
+textarea {
+    font-family: inherit;
+    outline: none;
+    border: none;
+}
+
+/* کلاس مخفی‌سازی (توسط جاوااسکریپت برای رفتن بین صفحات استفاده می‌شود) */
+.hidden {
+    display: none !important;
+}
+
+/* انیمیشن ورود صفحات */
+.page {
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ============================================ */
+/* ۳) صفحه ورود (قبل از لاگین)                   */
+/* ============================================ */
+.login-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.site-name {
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+/* خط زیر اسم سایت (در صفحه ورود، مودال و هدر) */
+.header-line {
+    width: 100%;
+    max-width: 500px;
+    height: 40px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.btn-login-trigger {
+    position: absolute;
+    bottom: -14px;
+    background: var(--card-bg);
+    padding: 0.3rem 2rem;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    font-weight: 600;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+.btn-login-trigger:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+
+/* ============================================ */
+/* ۴) مودال ثبت‌نام                             */
+/* ============================================ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-hover);
+}
+
+.modal-site-name {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-weight: 800;
+    text-align: center;
+    color: var(--text);
+}
+
+.modal-body {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-label {
+    font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    transition: var(--transition);
+    direction: ltr;
+    text-align: right;
+}
+
+.input-field:focus {
+    border-color: var(--accent);
+    background: #fff;
+}
+
+textarea.input-field {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.input-error {
+    font-size: 0.75rem;
+    color: #cd0000;
+    min-height: 1.1rem;
+    display: block;
+}
+
+
+/* ============================================ */
+/* ۵) نوار پیشرفت مراحل ثبت‌نام                 */
+/* ============================================ */
+.steps-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem 0 1rem;
+    direction: ltr;
+}
+
+.step {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e0e0e0;
+    color: #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.4s ease;
+}
+
+.step.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.3);
+}
+
+.step.done {
+    background: #4caf50;
+    color: #fff;
+}
+
+.step-line {
+    flex: 1;
+    height: 3px;
+    background: #e0e0e0;
+    margin: 0 4px;
+    transition: background 0.4s ease;
+}
+
+.step-line.done {
+    background: #4caf50;
+}
+
+.step-content {
+    display: none;
+    flex-direction: column;
+}
+
+.step-content.active {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+}
+
+.btn-step {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    background: #b71c1c;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+}
+
+.btn-step:hover {
+    background: #a00000;
+}
+
+.btn-final-register:hover {
+    background: #388e3c;
+}
+
+/* نمایش موقت کد تایید (تا زمان گرفتن هاست) */
+.fake-otp-msg {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    border: 1px dashed #4caf50;
+}
+
+
+/* ============================================ */
+/* ۶) هدر اصلی                                  */
+/* ============================================ */
+#main-header {
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.8rem 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.header-logo-wrap {
+    margin-bottom: 0.3rem;
+}
+
+/* ✏️ لوگوی هدر — کنترل سایز و افکت */
+.header-logo {
+    height: clamp(50px, 10vw, 80px);
+    width: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.header-logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+}
+
+.header-container .site-name {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+.header-container .header-line {
+    max-width: 100%;
+    margin-top: 0.3rem;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+}
+
+/* ✏️ بخش کاربر (ورود / پروفایل) */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    right: 1rem;
+    bottom: -10px;
+    background: var(--card-bg);
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.header-user:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+}
+
+.user-name {
+    font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+/* دکمه همبرگر (موبایل) */
+.hamburger {
+    display: none;
+    position: absolute;
+    left: 1rem;
+    bottom: 2px;
+    background: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px;
+}
+
+.hamburger span {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 4px);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(4px, -4px);
+}
+
+
+/* ============================================ */
+/* ۷) ناوبری                                    */
+/* ============================================ */
+.nav-desktop {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 0.8rem 0 1rem;
+}
+
+.nav-link {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+    position: relative;
+    padding-bottom: 4px;
+    transition: var(--transition);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ناوبری موبایل (کشویی) */
+.nav-mobile {
+    display: none;
+    flex-direction: column;
+    padding: 0.5rem 1.5rem 1rem;
+    border-top: 1px solid var(--border);
+}
+
+/* !important لازم است تا کلاس hidden را شکست دهد */
+.nav-mobile.show {
+    display: flex !important;
+    animation: slideDown 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.nav-mobile .nav-link {
+    padding: 0.8rem 0;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-mobile .nav-link:hover {
+    background: var(--bg);
+}
+
+
+/* ============================================ */
+/* ۸) محتوای اصلی                               */
+/* ============================================ */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.page-simple {
+    max-width: 700px;
+    padding-top: 2rem;
+}
+
+#page-detail .page-simple {
+    max-width: 800px;
+    padding-top: 1rem;
+}
+
+
+/* ============================================ */
+/* ۹) گرید محصولات                              */
+/* ============================================ */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+}
+
+/* تبلت: ۳ ستون */
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* ============================================ */
+/* ۱۰) کارت محصول + افکت‌های تعاملی              */
+/* ============================================ */
+.product-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.6s var(--ease-soft), box-shadow 0.6s ease;
+}
+
+/* بلند شدن آرام کارت */
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* نور ملایم دنبال‌کننده موس */
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(211, 47, 47, 0.06) 0%, transparent 60%);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+}
+
+.product-card:hover::before {
+    opacity: 1;
+}
+
+.product-img-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    overflow: hidden;
+    background: #eee;
+}
+
+.product-img-wrap img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-soft);
+}
+
+.product-card:hover .product-img-wrap img {
+    transform: scale(1.06);
+}
+
+/* چشم و تعداد بازدید */
+.product-views {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: transform 0.5s var(--ease-soft), background 0.5s ease;
+}
+
+.product-views svg {
+    flex-shrink: 0;
+}
+
+.product-card:hover .product-views {
+    transform: scale(1.05);
+    background: rgba(211, 47, 47, 0.8);
+}
+
+.product-info {
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    line-height: 1.5;
+    overflow: hidden;
+    line-clamp: 2;
+}
+
+.product-price {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+}
+
+.product-buy-btn {
+    width: 100%;
+    padding: 0.6rem;
+    font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+    font-weight: 700;
+    color: #fff;
+    background: #bf0000;
+    border-radius: var(--radius-sm);
+    margin-top: auto;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    transition: all 0.5s var(--ease-soft);
+}
+
+/* موج آرام رنگی روی دکمه خرید */
+.product-buy-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.8s ease-out, height 0.8s ease-out;
+}
+
+.product-buy-btn:hover::after {
+    width: 400px;
+    height: 400px;
+}
+
+.product-buy-btn:hover {
+    background: #b71c1c;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px rgba(211, 47, 47, 0.35);
+}
+
+
+/* ============================================ */
+/* ۱۱) صفحه جزئیات محصول                        */
+/* ============================================ */
+.detail-top {
+    position: relative;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    min-height: 300px;
+    opacity: 0;
+    transform: translateX(40px);
+    animation: slideInRight 1s 0.2s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.detail-image {
+    max-width: 280px;
+    max-height: 280px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+.btn-back-detail {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-back-detail:hover {
+    background: rgba(255, 255, 255, 0.6);
+    transform: scale(1.08);
+}
+
+.detail-info {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 1.8rem;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+    opacity: 0;
+    transform: translateX(-40px);
+    animation: slideInLeft 1s 0.5s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.detail-title {
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    line-height: 1.6;
+}
+
+.detail-desc {
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    color: var(--text-secondary);
+    line-height: 2;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px dashed var(--border);
+    white-space: pre-line;
+}
+
+.detail-price {
+    font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 0.4rem 1.2rem;
+    border-radius: 12px;
+}
+
+.btn-final-buy {
+    width: 100%;
+    padding: 1rem;
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #c62828, #e53935);
+    border-radius: 14px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 16px rgba(198, 40, 40, 0.25);
+    transition: all 0.5s var(--ease-soft);
+}
+
+.btn-final-buy:hover {
+    background: #b71c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(198, 40, 40, 0.35);
+    animation: slowPulse 2s infinite;
+}
+
+.btn-final-buy:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(198, 40, 40, 0.2);
+}
+
+/* تپش آرام و لوکس دکمه خرید نهایی */
+@keyframes slowPulse {
+    0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.4); }
+    50%  { transform: scale(1.015); box-shadow: 0 0 0 12px rgba(211, 47, 47, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+}
+
+/* انیمیشن ورود از کنار‌ها (صفحه جزئیات + سفارشات) */
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+
+/* ============================================ */
+/* ۱۲) دکمه بازگشت                              */
+/* ============================================ */
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.2rem;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s var(--ease-soft);
+}
+
+/* افکت عبور نور از دکمه بازگشت */
+.btn-back::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(211, 47, 47, 0.08), transparent);
+    transition: left 0.8s ease-in-out;
+}
+
+.btn-back:hover::before {
+    left: 100%;
+}
+
+.btn-back:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(6px);
+}
+
+
+/* ============================================ */
+/* ۱۳) صفحه درباره ی ما                         */
+/* ============================================ */
+.about-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.7s var(--ease-soft), box-shadow 0.7s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.about-card h2 {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--accent);
+}
+
+.about-card p {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: var(--text-secondary);
+    line-height: 2;
+    margin-bottom: 0.8rem;
+}
+
+
+/* ============================================ */
+/* ۱۴) صفحه تماس با ما                          */
+/* ============================================ */
+.contact-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform 0.7s var(--ease-soft), box-shadow 0.7s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.contact-item-lg {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: var(--text-secondary);
+}
+
+.contact-item-lg svg {
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.contact-clickable {
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.3rem;
+}
+
+.contact-clickable:hover {
+    color: var(--accent);
+    background: rgba(211, 47, 47, 0.04);
+}
+
+
+/* ============================================ */
+/* ۱۵) کارت نقشه (گوگل مپ)                      */
+/* ============================================ */
+.map-wrap {
+    margin-top: 0.5rem;
+}
+
+.map-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid var(--accent);
+    transition: all 0.4s ease;
+    box-shadow:
+        0 2px 10px rgba(211, 47, 47, 0.15),
+        0 0 0 1px rgba(211, 47, 47, 0.08);
+    position: relative;
+}
+
+.map-link::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #d32f2f, #ff6f00, #d32f2f);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.map-link:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+        0 6px 20px rgba(211, 47, 47, 0.3),
+        0 0 0 1px rgba(211, 47, 47, 0.15);
+}
+
+.map-link:hover::before {
+    opacity: 1;
+}
+
+.map-img {
+    width: 110px;
+    height: 80px;
+    object-fit: cover;
+    display: block;
+}
+
+.map-label {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.25rem 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* نسخه بزرگ نقمه (اگر کلاس map-wrap-lg به المان اضافه شود) */
+.map-wrap-lg .map-link {
+    border-radius: 20px;
+}
+
+.map-wrap-lg .map-img {
+    width: 180px;
+    height: 130px;
+}
+
+.map-wrap-lg .map-label {
+    font-size: 0.8rem;
+    padding: 0.35rem 0;
+}
+
+
+/* ============================================ */
+/* ۱۶) فوتر                                     */
+/* ============================================ */
+.site-footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    margin-top: 3rem;
+    padding: 2.5rem 1.5rem 0;
+    opacity: 0;
+    transform: translateY(80px);
+    transition: opacity 1.5s var(--ease-soft), transform 1.5s var(--ease-soft);
+}
+
+/* با رسیدن به فوتر، جاوااسکریپت این کلاس را اضافه می‌کند */
+.site-footer.footer-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1.2fr;
+    gap: 2rem;
+}
+
+/* ✏️ عکس لوگوی فوتر — کنترل سایز و افکت */
+.footer-logo {
+    width: clamp(70px, 15vw, 100px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s ease;
+}
+
+.footer-logo:hover {
+    transform: scale(1.08) rotate(2deg);
+}
+
+.footer-site-name {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.footer-desc {
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    line-height: 1.8;
+    color: #aaa;
+}
+
+.footer-heading {
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.footer-line {
+    width: 50px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 1rem;
+}
+
+.footer-award {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    border: 2px solid #555;
+    padding: 4px;
+}
+
+.footer-social-btns {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+/* دکمه‌های شبکه اجتماعی (شناور) */
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: transform 0.5s var(--ease-soft), background 0.4s ease, box-shadow 0.5s ease;
+}
+
+.social-btn:hover {
+    background: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(211, 47, 47, 0.35);
+}
+
+.social-btn-img {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.social-btn:hover .social-btn-img {
+    transform: scale(1.08);
+}
+
+.social-btn-eitaa {
+    width: auto;
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    background: transparent;
+    overflow: hidden;
+}
+
+/* آیتم‌های تماس فوتر */
+.footer-col-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+    color: #aaa;
+    border-radius: 6px;
+    padding: 4px 8px;
+    margin-right: -8px;
+    transition: transform 0.5s var(--ease-soft), color 0.4s ease, padding-right 0.5s var(--ease-soft);
+}
+
+.contact-item svg {
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.contact-item:hover {
+    color: #fff;
+    transform: translateX(-6px);
+    padding-right: 18px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* پایین فوتر */
+.footer-bottom-line {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    height: 1px;
+    background: #555;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    font-size: clamp(0.72rem, 1.5vw, 0.82rem);
+}
+
+.footer-web-ino strong {
+    color: rgb(198, 40, 40);
+    font-weight: 800;
+}
+
+.footer-copyright {
+    color: #999;
+}
+
+.footer-brand {
+    color: rgb(255, 143, 0);
+    font-weight: 800;
+}
+
+
+/* ============================================ */
+/* ۱۷) منوی کشویی پروفایل کاربر                 */
+/* ============================================ */
+.user-profile-menu {
+    position: absolute;
+    top: 120%;
+    left: 0;
+    background: #fff;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    min-width: 180px;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s var(--ease-soft);
+    overflow: hidden;
+}
+
+.user-profile-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    width: 100%;
+    text-align: right;
+    transition: all 0.2s ease;
+}
+
+.profile-menu-item:hover {
+    background: var(--bg);
+    color: var(--accent);
+    padding-right: 1.3rem;
+}
+
+.profile-menu-item svg {
+    flex-shrink: 0;
+}
+
+.profile-menu-item.logout {
+    color: #d32f2f;
+    border-top: 1px solid var(--border);
+}
+
+.profile-menu-item.logout:hover {
+    background: rgba(211, 47, 47, 0.05);
+}
+
+
+/* ============================================ */
+/* ۱۸) صفحه سفارش ها                            */
+/* ============================================ */
+#page-orders {
+    min-height: 70vh;
+}
+
+.orders-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.orders-title {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    font-weight: 800;
+}
+
+.orders-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+}
+
+.orders-empty svg {
+    margin: 0 auto 1rem;
+    opacity: 0.3;
+}
+
+/* کارت محصول داخل سفارشات */
+.order-item {
+    display: flex;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideInLeft 0.6s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.order-item:nth-child(1) { animation-delay: 0.1s; }
+.order-item:nth-child(2) { animation-delay: 0.2s; }
+.order-item:nth-child(3) { animation-delay: 0.3s; }
+.order-item:nth-child(4) { animation-delay: 0.4s; }
+.order-item:nth-child(5) { animation-delay: 0.5s; }
+
+.order-item-img {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.order-item-info {
+    flex-grow: 1;
+}
+
+.order-item-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.order-item-price {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* دکمه‌های + و − */
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg);
+    border-radius: 20px;
+    padding: 4px;
+}
+
+.order-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+.order-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.order-btn.remove:hover {
+    background: rgba(211, 47, 47, 0.1);
+    border-color: #d32f2f;
+    color: #d32f2f;
+}
+
+.order-count {
+    font-size: 1rem;
+    font-weight: 800;
+    min-width: 20px;
+    text-align: center;
+}
+
+
+/* ============================================ */
+/* ۱۹) وضعیت‌های سفارش                          */
+/* ============================================ */
+.order-status {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-top: 0.3rem;
+}
+
+.status-pending {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.status-sent {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.status-delivered {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.order-status-btn {
+    display: block;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #555;
+    transition: all 0.2s ease;
+}
+
+.order-status-btn:hover {
+    background: #e0e0e0;
+    border-color: #bbb;
+}
+
+
+/* ============================================ */
+/* ۲۰) دسته‌بندی محصولات                        */
+/* ============================================ */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.category-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+
+.category-card .category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.1) 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    transition: background 0.4s ease;
+}
+
+.category-card:hover .category-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.15) 60%);
+}
+
+.category-card .category-name {
+    color: #fff;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.category-card .category-count {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 0.2rem;
+}
+
+.btn-back-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-back-cat:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.cat-title {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    font-weight: 900;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+}
+
+
+/* ============================================ */
+/* ۲۱) انیمیشن‌های اسکرول (Reveal)              */
+/* ============================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1.2s var(--ease-soft), transform 1.2s var(--ease-soft);
+    will-change: transform, opacity;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ورود از چپ */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-60px);
+    transition: opacity 1.4s var(--ease-soft), transform 1.4s var(--ease-soft);
+    will-change: transform, opacity;
+}
+
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ورود با بزرگ شدن */
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 1s var(--ease-soft), transform 1s var(--ease-soft);
+    will-change: transform, opacity;
+}
+
+.reveal-scale.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* تاخیرهای پلکانی برای ظاهر شدن محصولات */
+.reveal-delay-1  { transition-delay: 0.06s; }
+.reveal-delay-2  { transition-delay: 0.12s; }
+.reveal-delay-3  { transition-delay: 0.18s; }
+.reveal-delay-4  { transition-delay: 0.24s; }
+.reveal-delay-5  { transition-delay: 0.30s; }
+.reveal-delay-6  { transition-delay: 0.36s; }
+.reveal-delay-7  { transition-delay: 0.42s; }
+.reveal-delay-8  { transition-delay: 0.48s; }
+.reveal-delay-9  { transition-delay: 0.54s; }
+.reveal-delay-10 { transition-delay: 0.60s; }
+.reveal-delay-11 { transition-delay: 0.66s; }
+.reveal-delay-12 { transition-delay: 0.72s; }
+.reveal-delay-13 { transition-delay: 0.78s; }
+.reveal-delay-14 { transition-delay: 0.84s; }
+.reveal-delay-15 { transition-delay: 0.90s; }
+.reveal-delay-16 { transition-delay: 0.96s; }
+.reveal-delay-17 { transition-delay: 1.02s; }
+.reveal-delay-18 { transition-delay: 1.08s; }
+.reveal-delay-19 { transition-delay: 1.14s; }
+.reveal-delay-20 { transition-delay: 1.20s; }
+
+
+/* ============================================ */
+/* ۲۲) اسکرولبار و انتخاب متن                   */
+/* ============================================ */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+
+/* ============================================ */
+/* ۲۳) ریسپانسیو — موبایل (۷۶۸px به پایین)      */
+/* ============================================ */
+@media (max-width: 768px) {
+
+    /* هدر و ناوبری */
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-desktop {
+        display: none;
+    }
+
+    .header-user {
+        right: auto;
+        bottom: auto;
+        background: transparent;
+    }
+
+    .header-container .header-line {
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    /* گرید محصولات: ۲ ستون (مثل دیجی‌کالا و ترب) */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+
+    /* فشرده‌سازی کارت‌ها برای جا شدن بهتر */
+    .product-img-wrap {
+        padding-top: 100%;
+    }
+
+    .product-info {
+        padding: 0.5rem;
+    }
+
+    .product-title {
+    font-size: 0.75rem;
+    margin-bottom: 0.15rem;
+    line-clamp: 1;
+}
+
+    .product-price {
+        font-size: 0.8rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .product-buy-btn {
+        padding: 0.4rem 0;
+        font-size: 0.72rem;
+        border-radius: 6px;
+    }
+
+    .product-views {
+        font-size: 0.6rem;
+        padding: 2px 5px;
+        top: 4px;
+        right: 4px;
+    }
+
+    .product-views svg {
+        width: 10px;
+        height: 10px;
+    }
+
+    /* محتوا */
+    .main-content {
+        padding: 1rem;
+    }
+
+    .page-simple {
+        padding-top: 1.5rem;
+    }
+
+    /* فوتر */
+    .site-footer {
+        padding: 2rem 1rem 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    /* نقشه */
+    .map-img {
+        width: 160px;
+        height: 110px;
+    }
+}
+
+
+/* ============================================ */
+/* ۲۴) ریسپانسیو — گوشی‌های کوچک (۴۸۰px)        */
+/* ============================================ */
+@media (max-width: 480px) {
+
+    .modal-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .detail-info {
+        padding: 1rem;
+    }
+
+    .about-card,
+    .contact-card {
+        padding: 1.2rem;
+    }
+
+    /* سفارشات */
+    .order-item {
+        flex-wrap: wrap;
+    }
+
+    .order-item-info {
+        width: calc(100% - 96px);
+    }
+
+    .order-actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+        padding-right: 1rem;
+    }
+
+    /* دسته‌بندی‌ها */
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+    }
+
+    .category-card img {
+        height: 130px;
+    }
+
+    .category-card .category-name {
+        font-size: 0.9rem;
+    }
+
+    /* نقمه بزرگ */
+    .map-wrap-lg .map-img {
+        width: 150px;
+        height: 110px;
+    }
+}
+
+
+/* ============================================ */
+/* ۲۵) غیرفعال کردن انیمیشن‌ها                   */
+/*     (برای کاربران حساس به حرکت)               */
+/* ============================================ */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-scale,
+    .site-footer {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+/* همه آیتم‌های تماس فوتر هم‌رنگ خود فوتر باشند */
+.footer-col-contact .contact-item {
+    background: transparent;
+}

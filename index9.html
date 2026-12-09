@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ✏️ فاوآیکون سایت - مسیر عکس خود را جایگزین کنید -->
+    <link rel="icon" type="image/png" href="Picture/logo021.png">
+
+    <!-- ✏️ عنوان سایت - متن خود را جایگزین کنید -->
+    <title>hanaaccessory2025.ir</title>
+
+    <!-- ✏️ توضیحات متا - متن خود را جایگزین کنید -->
+    <meta name="description" content="فروشگاه آنلاین hanaaccessory2025.ir - خرید بهترین لوازم جانبی موبایل، اکسسوری، هندزفری، قاب گوشی، ساعت مچی و گردنبند با قیمت مناسب و ارسال سریع به سراسر ایران.">
+    <meta name="keywords" content="لوازم جانبی, اکسسوری, قاب گوشی, هندزفری, ساعت مچی, گردنبند, فروشگاه آنلاین, hanaaccessory2025, خرید لوازم جانبی, هانا اکسسوری">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="author" content="hanaaccessory2025">
+    <meta name="theme-color" content="#1a1a2e">
+    <link rel="canonical" href="https://hanaaccessory2025.ir/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="hanaaccessory2025.ir | فروشگاه لوازم جانبی و اکسسوری">
+    <meta property="og:description" content="فروشگاه آنلاین hanaaccessory2025.ir - خرید بهترین لوازم جانبی موبایل و اکسسوری با قیمت مناسب.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hanaaccessory2025.ir/">
+    <!-- ✏️ تصویر او‌جی - مسیر عکس خود را جایگزین کنید -->
+    <meta property="og:image" content="Picture/logo021.png">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:site_name" content="hanaaccessory2025.ir">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="hanaaccessory2025.ir | فروشگاه لوازم جانبی">
+    <meta name="twitter:description" content="خرید بهترین لوازم جانبی و اکسسوری با قیمت مناسب.">
+    <meta name="twitter:image" content="og-image.png">
+
+    <!-- فونت وزیرمتن -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "hanaaccessory2025.ir",
+        "url": "https://hanaaccessory2025.ir/",
+        "description": "فروشگاه آنلاین لوازم جانبی و اکسسوری",
+        "telephone": "09194492810",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "IR"
+        },
+        "sameAs": [
+            "https://instagram.com/hana_accessory2025",
+            "https://eitaa.com/hana_accessory"
+        ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="style9.css">
+</head>
+<body>
+
+    <!-- ============================== -->
+    <!-- صفحه ورود (قبل از لاگین)       -->
+    <!-- ============================== -->
+    <div id="page-login" class="page">
+        <div class="login-wrapper">
+            <h1 class="site-name">hanaaccessory2025.ir</h1>
+            <div class="header-line">
+                <button class="btn-login-trigger" id="btn-login-trigger">ورود/ثبت نام</button>
+            </div>
+        </div>
+    </div>
+
+       <!-- ============================== -->
+    <!-- مودال ثبت نام (۴ مرحله‌ای)              -->
+    <!-- ============================== -->
+    <div id="login-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2 class="modal-site-name">hanaaccessory2025.ir</h2>
+            <div class="header-line"></div>
+            
+            <!-- نوار پیشرفت مراحل -->
+            <div class="steps-progress">
+                <div class="step active" id="step-ind-1"><span>۱</span></div>
+                <div class="step-line" id="line-1"></div>
+                <div class="step" id="step-ind-2"><span>۲</span></div>
+                <div class="step-line" id="line-2"></div>
+                <div class="step" id="step-ind-3"><span>۳</span></div>
+                <div class="step-line" id="line-3"></div>
+                <div class="step" id="step-ind-4"><span>۴</span></div>
+            </div>
+
+            <div class="modal-body">
+                <!-- مرحله ۱: شماره موبایل -->
+                <div class="step-content active" id="step-1">
+                    <label class="input-label">شماره موبایل خود را وارد کنید!</label>
+                    <input type="tel" id="input-phone" class="input-field" placeholder="09123456789" maxlength="11" autocomplete="off">
+                    <span class="input-error" id="error-phone"></span>
+                    <button class="btn-step" id="btn-step-1-next">ارسال کد تایید</button>
+                </div>
+
+                <!-- مرحله ۲: کد امنیتی -->
+                <div class="step-content" id="step-2">
+                    <label class="input-label">کد ارسال شده به شماره <span id="show-phone"></span> را وارد کنید:</label>
+                    <!-- ✏️ فعلاً تا گرفتن هاست، کد اینجا نمایش داده میشه -->
+                    <div class="fake-otp-msg" id="fake-otp-msg">کد شما: <strong id="fake-otp-code"></strong></div>
+                    <input type="tel" id="input-otp" class="input-field" placeholder="کد ۵ رقمی" maxlength="5" autocomplete="off">
+                    <span class="input-error" id="error-otp"></span>
+                    <button class="btn-step" id="btn-step-2-next">تایید کد</button>
+                </div>
+
+                <!-- مرحله ۳: آدرس و کد پستی -->
+                <div class="step-content" id="step-3">
+                    <label class="input-label">کد پستی خود را وارد کنید (۱۰ رقم)!</label>
+                    <input type="tel" id="input-postal" class="input-field" placeholder="مثلا: 1234567890" maxlength="10" autocomplete="off">
+                    <span class="input-error" id="error-postal"></span>
+                    
+                    <label class="input-label" style="margin-top:1rem;">آدرس کامل خود را وارد کنید!</label>
+                    <textarea id="input-address" class="input-field" rows="3" placeholder="استان، شهر، خیابان، کوچه، پلاک..."></textarea>
+                    <span class="input-error" id="error-address"></span>
+                    
+                    <button class="btn-step" id="btn-step-3-next">مرحله بعد</button>
+                </div>
+
+                <!-- مرحله ۴: نام کاربری -->
+                <div class="step-content" id="step-4">
+                    <label class="input-label">نام کاربری خود را وارد کنید!</label>
+                    <input type="text" id="input-username" class="input-field" placeholder="نام فارسی" autocomplete="off">
+                    <span class="input-error" id="error-username"></span>
+                    <button class="btn-step btn-final-register" id="btn-final-register">ثبت نام نهایی</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== -->
+    <!-- هدر اصلی (بعد از لاگین)         -->
+    <!-- ============================== -->
+    <header id="main-header" class="hidden">
+        <div class="header-container">
+            <!-- ✏️ لوگوی سایت - مسیر عکس خود را جایگزین کنید -->
+            <div class="header-logo-wrap">
+    <img src="Picture/logo021.png" alt="لوگوی hanaaccessory2025" class="header-logo">
+</div>
+            <h1 class="site-name">hanaaccessory2025.ir</h1>
+            <div class="header-line">
+                                <!-- دکمه ورود (وقتی لاگین نیست) -->
+                <div class="header-user hidden" id="header-login-trigger">
+                    <span class="user-name" style="color: var(--accent); cursor: pointer;" id="btn-goto-login">ورود / ثبت نام</span>
+                </div>
+
+                <!-- نام کاربری و عکس کاربر (وقتی لاگین هست) -->
+                <div class="header-user hidden" id="header-user">
+                    <!-- ✏️ عکس کاربر - مسیر عکس خود را جایگزین کنید -->
+                    <img src="Picture/profile.png" alt="کاربر" class="user-avatar">
+                    <span class="user-name" id="display-username"></span>
+                    
+                    <!-- منوی کشویی -->
+                    <div class="user-profile-menu" id="profile-menu">
+                        <button class="profile-menu-item" id="btn-go-orders">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                            سفارش ها
+                        </button>
+                        <button class="profile-menu-item logout" id="btn-logout">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            خارج شدن از حساب
+                        </button>
+                    </div>
+                </div>
+                <!-- دکمه همبرگر (موبایل) -->
+                <button class="hamburger" id="hamburger-btn" aria-label="منو">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <!-- ناوبری دسکتاپ -->
+            <nav class="nav-desktop" id="nav-desktop">
+                <a href="#home" class="nav-link active" data-page="home">خانه</a>
+                <a href="#products" class="nav-link" data-page="products">دسته بندی محصولات</a>
+                <a href="#about" class="nav-link" data-page="about">درباره ی ما</a>
+                <a href="#contact" class="nav-link" data-page="contact">تماس با ما</a>
+            </nav>
+            <!-- ناوبری موبایل (کشویی) -->
+            <nav class="nav-mobile hidden" id="nav-mobile">
+                <a href="#home" class="nav-link active" data-page="home">خانه</a>
+                <a href="#products" class="nav-link" data-page="products">دسته بندی محصولات</a>
+                <a href="#about" class="nav-link" data-page="about">درباره ی ما</a>
+                <a href="#contact" class="nav-link" data-page="contact">تماس با ما</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================== -->
+    <!-- صفحه خانه                       -->
+    <!-- ============================== -->
+    <div id="page-home" class="page hidden">
+        <main class="main-content">
+            <div class="products-grid" id="products-grid-home">
+                <!-- محصولات توسط جاوااسکریپت ایجاد می‌شوند -->
+            </div>
+        </main>
+
+        <!-- فوتر -->
+       
+       <footer id="main-footer" class="site-footer">
+    <div class="footer-grid">
+
+        <!-- ستون اول: درباره سایت -->
+        <div class="footer-col footer-col-about">
+            <img src="Picture/logo021.png" alt="لوگوی hanaaccessory2025" class="footer-logo">
+            <p class="footer-site-name">hanaaccessory2025.ir</p>
+            <p class="footer-desc">حنا اکسسوری، فعالیت خود را از سال ۱۴۰۳ با هدف ارائه انتخابی متفاوت در دنیای مد و اکسسوری آغاز کرد.
+مجموعه‌ای متنوع از کیف، شال، روسری و انواع اکسسوری‌های شیک و کاربردی را گرد هم آورده‌ایم.
+هر محصول با دقت انتخاب شده تا ترکیبی از زیبایی، کیفیت و ظرافت را به استایل شما اضافه کند.
+در حنا اکسسوری، تنوع و به‌روز بودن را در کنار کیفیت و سلیقه منحصربه‌فرد دنبال می‌کنیم.حنا اکسسوری؛ جایی برای انتخاب جزئیاتی که استایل شما را کامل می‌کنند.
+</p>
+        </div>
+
+        <!-- ستون دوم: نشان‌ها -->
+        <div class="footer-col footer-col-badges">
+            <h3 class="footer-heading">نشان ها</h3>
+            <div class="footer-line"></div>
+            <img src="Picture/enamad.png" alt="لوح تقدیر" class="footer-award">
+            <div class="footer-social-btns">
+                <a href="https://instagram.com/hana_accessory2025" target="_blank" class="social-btn social-btn-eitaa" aria-label="اینستاگرام">
+                    <img src="Picture/instagram.png" alt="اینستاگرام" class="social-btn-img">
+                </a>
+                <a href="https://eitaa.com/hana_accessory2025" target="_blank" class="social-btn social-btn-eitaa" aria-label="ایتا">
+                    <img src="Picture/eitaa01.png" alt="ایتا" class="social-btn-img">
+                </a>
+                <a href="tel:09194492810" class="social-btn social-btn-eitaa" aria-label="تماس">
+                    <img src="Picture/phone01.png" alt="تماس" class="social-btn-img">
+                </a>
+            </div>
+        </div>
+
+        <!-- ستون سوم: راه‌های ارتباطی -->
+        <div class="footer-col footer-col-contact">
+
+            <div class="contact-item">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.1.31.03.66-.25 1.02l-2.2 2.2z"/></svg>
+                <span>شماره تماس : 09194492810</span>
+            </div>
+
+            <div class="contact-item">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                <span>آدرس : شاهین ویلا،خیابان قلم ،بین دوازده و سیزده غربی،پاساژ قلم ،طبقه بالا کیف وشال روسری حنا</span>
+            </div>
+
+            <div class="contact-item">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                <span>Instagram : @hana_accessory2025</span>
+            </div>
+
+            <div class="contact-item">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+                <span>eitaa : @hana_accessory2025</span>
+            </div>
+
+            <div class="contact-item">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>بازدید سایت : 9,201 نفر</span>
+            </div>
+
+            <a href="#home" class="contact-item contact-clickable" data-page="home">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>info@gmail.com</span>
+            </a>
+
+            <div class="map-wrap">
+                <a href="https://nshn.ir/92_bvFidQxfl76" target="_blank" class="map-link">
+                    <img src="Picture/cdjmdikmc.png" alt="موقعیت مکانی" class="map-img">
+                    <span class="map-label">آدرس</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- پایین فوتر -->
+    <div class="footer-bottom-line"></div>
+    <div class="footer-bottom">
+        <span class="footer-web-ino">این سایت توسط <strong>وب اینو</strong> طراحی شده.</span>
+        <span class="footer-copyright">@ تمامی حقوق برای <span class="footer-brand">hana_accessory2025</span> محفوض است.</span>
+    </div>
+</footer>
+    </div>
+
+    <!-- ============================== -->
+    <!-- صفحه محصولات                   -->
+    <!-- ============================== -->
+    <div id="page-products" class="page hidden">
+        <main class="main-content">
+            <!-- دسته‌بندی‌ها -->
+            <div id="categories-section">
+                <div class="categories-grid" id="categories-grid">
+                    <!-- توسط جاوااسکریپت ساخته میشه -->
+                </div>
+            </div>
+            <!-- محصولات دسته انتخاب شده -->
+            <div id="category-products-section" class="hidden">
+                <button class="btn-back-cat" id="btn-back-cat">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    بازگشت به دسته‌بندی
+                </button>
+                <h2 class="cat-title" id="cat-title"></h2>
+                <div class="products-grid" id="products-grid-page">
+                    <!-- محصولات توسط جاوااسکریپت ایجاد می‌شوند -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================== -->
+    <!-- صفحه درباره ی ما               -->
+    <!-- ============================== -->
+    <div id="page-about" class="page hidden">
+        <main class="main-content page-simple">
+            <button class="btn-back" data-page="home" aria-label="بازگشت به خانه">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                بازگشت به خانه
+            </button>
+            <div class="about-card">
+                <!-- ✏️ متن درباره ی ما - متن خود را جایگزین کنید -->
+                <h2>درباره ی ما</h2>
+                <p>حنا اکسسوری در سال ۱۴۰۳ با هدف ایجاد تجربه‌ای متفاوت در دنیای مد، زیبایی و اکسسوری فعالیت خود را آغاز کرد.
+ما در حنا اکسسوری تلاش می‌کنیم مجموعه‌ای متنوع، شیک و کاربردی را در اختیار افرادی قرار دهیم که به استایل و انتخاب‌های خود اهمیت می‌دهند.
+
+از کیف، شال و روسری گرفته تا انواع اکسسوری‌های ظریف و خاص، هر محصول با دقت و توجه به جزئیات انتخاب می‌شود.
+برای ما، یک محصول تنها یک وسیله نیست؛ بلکه بخشی از شخصیت، سلیقه و سبک شماست.
+
+در انتخاب محصولات، به هماهنگی با استایل‌های مختلف، کیفیت، طراحی و کاربرد توجه ویژه‌ای داریم.
+هدف ما این است که بتوانید با هر سلیقه و برای هر موقعیتی، انتخابی مناسب و جذاب داشته باشید.
+
+کیف‌های متنوع برای تکمیل استایل‌های روزمره، رسمی و خاص،
+شال و روسری‌های متنوع برای ایجاد هماهنگی بیشتر در پوشش،
+و اکسسوری‌های مختلف برای اضافه کردن ظرافت و جذابیت به جزئیات استایل شما.
+
+ما معتقدیم که برای داشتن یک استایل چشمگیر، همیشه به انتخاب‌های بزرگ نیاز نیست؛
+گاهی یک اکسسوری ساده، یک روسری خاص یا یک کیف مناسب می‌تواند ظاهر شما را کاملاً متفاوت کند.
+
+حنا اکسسوری تلاش می‌کند همواره مجموعه‌ای از انتخاب‌های جدید و متنوع را ارائه دهد تا خرید برای شما آسان‌تر و لذت‌بخش‌تر باشد.
+توجه به جزئیات، تنوع در انتخاب و اهمیت دادن به سلیقه مشتری، بخش مهمی از مسیر ماست.
+
+ما به دنبال ساختن مجموعه‌ای هستیم که در آن بتوانید محصول موردنظر خود را با اطمینان و آرامش انتخاب کنید.
+محصولاتی که علاوه بر زیبایی، بتوانند در استفاده روزمره نیز همراهی مناسب برای شما باشند.
+
+از انتخاب‌های ساده و مینیمال تا مدل‌های خاص و چشمگیر،
+حنا اکسسوری فضایی برای کشف سبک‌های متفاوت و پیدا کردن انتخابی متناسب با سلیقه شماست.
+
+برای ما رضایت مشتری فقط یک هدف نیست؛ بلکه بخش مهمی از هویت حنا اکسسوری است.
+به همین دلیل تلاش می‌کنیم کیفیت محصولات، تنوع مجموعه و نحوه ارائه خدمات را در بهترین سطح ممکن نگه داریم.
+
+حنا اکسسوری از سال ۱۴۰۳ مسیر خود را آغاز کرده و با نگاهی رو به آینده، در تلاش است تا هر روز انتخاب‌های بهتر و متنوع‌تری را به مجموعه خود اضافه کند.
+
+حنا اکسسوری؛ جایی برای انتخاب‌های خاص، ظریف و هماهنگ با سبک شما.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================== -->
+    <!-- صفحه تماس با ما                -->
+    <!-- ============================== -->
+    <div id="page-contact" class="page hidden">
+        <main class="main-content page-simple">
+            <button class="btn-back" data-page="home" aria-label="بازگشت به خانه">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                بازگشت به خانه
+            </button>
+            <div class="contact-card">
+                <div class="contact-item-lg">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.1.31.03.66-.25 1.02l-2.2 2.2z"/></svg>
+                    <span>شماره تماس : 09194492810</span>
+                </div>
+                <div class="contact-item-lg">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                    <!-- ✏️ آدرس خود را جایگزین کنید -->
+                    <span>آدرس : شاهین ویلا،خیابان قلم ،بین دوازده و سیزده غربی،پاساژ قلم ،طبقه بالا کیف وشال روسری حنا</span>
+                </div>
+                <div class="contact-item-lg">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    <span>Instagram : @hana_accessory2025</span>
+                </div>
+                <div class="contact-item-lg">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+                    <span>eitaa : @hana_accessory2025</span>
+                </div>
+                <a href="#home" class="contact-item-lg contact-clickable" data-page="home">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span>info@gmail.com</span>
+                </a>
+                <!-- ✏️ عکس گوگل مپ - مسیر عکس خود را جایگزین کنید -->
+                <!-- ✏️ لینک گوگل مپ را جایگزین کنید -->
+                <div class="map-wrap">
+                    <a href="https://nshn.ir/92_bvFidQxfl76" target="_blank" class="map-link">
+                        <img src="Picture/cdjmdikmc.png" alt="موقعیت مکانی" class="map-img">
+                        <span class="map-label">آدرس</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+        <!-- ============================== -->
+    <!-- صفحه سفارش های من               -->
+    <!-- ============================== -->
+    <div id="page-orders" class="page hidden">
+        <main class="main-content">
+            <div class="orders-header">
+                <h2 class="orders-title">سفارش های من</h2>
+                <button class="btn-back" data-page="home">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                    بازگشت
+                </button>
+            </div>
+            <div id="orders-list">
+                <!-- محصولات توسط جاوااسکریپت اینجا لود میشن -->
+            </div>
+        </main>
+    </div>
+    <!-- ============================== -->
+    <!-- صفحه جزئیات محصول              -->
+    <!-- ============================== -->
+    <div id="page-detail" class="page hidden">
+        <main class="main-content page-simple">
+            <div class="detail-top">
+                <img id="detail-image" src="" alt="تصویر محصول" class="detail-image">
+                <button class="btn-back-detail" data-page="home" aria-label="بازگشت">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+            </div>
+            <div class="detail-info">
+                <h2 id="detail-title" class="detail-title"></h2>
+                <p id="detail-desc" class="detail-desc"></p>
+                <p id="detail-price" class="detail-price"></p>
+                <button class="btn-final-buy" id="btn-final-buy">خرید نهایی کالا</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script9.js"></script>
+</body>
+</html>
